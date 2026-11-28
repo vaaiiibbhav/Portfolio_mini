@@ -35,3 +35,12 @@ export function formatDate(date: string) {
     return `${fullDate} (${yearsAgo}y ago)`;
   }
 }
+
+export function formatMonthYear(date: string) {
+  const iso = date.includes("T") ? date : `${date}T00:00:00Z`;
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

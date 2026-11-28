@@ -1,3 +1,5 @@
+import { getSortedBlogPosts } from "@/data/blog";
+import { formatMonthYear } from "@/lib/utils";
 import Link from "next/link";
 
 export const metadata = {
@@ -17,7 +19,19 @@ const mediumPosts = [
   },
 ];
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const localPosts = (await getSortedBlogPosts()).map((post) => ({
+    title: post.metadata.title,
+    publishedAt: formatMonthYear(post.metadata.publishedAt),
+    summary: post.metadata.summary,
+    href: `/blog/${post.slug}`,
+    external: false,
+  }));
+  const posts = [
+    ...localPosts,
+    ...mediumPosts.map((post) => ({ ...post, external: true })),
+  ];
+
   return (
     <section>
       <div className="flex items-center justify-between mb-8">
@@ -33,12 +47,12 @@ export default function BlogPage() {
       </div>
 
       <div className="flex flex-col gap-4">
-        {mediumPosts.map((post) => (
+        {posts.map((post) => (
           <Link
             key={post.href}
             href={post.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={post.external ? "_blank" : undefined}
+            rel={post.external ? "noopener noreferrer" : undefined}
             className="group flex flex-col gap-1 p-4 rounded-lg border hover:bg-muted/50 transition-colors"
           >
             <div className="flex items-start justify-between gap-4">
@@ -52,9 +66,11 @@ export default function BlogPage() {
             <p className="text-xs text-muted-foreground leading-relaxed">
               {post.summary}
             </p>
-            <span className="text-xs text-muted-foreground mt-1">
-              medium.com ↗
-            </span>
+            {post.external && (
+              <span className="text-xs text-muted-foreground mt-1">
+                medium.com ↗
+              </span>
+            )}
           </Link>
         ))}
       </div>
