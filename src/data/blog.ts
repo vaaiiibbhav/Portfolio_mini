@@ -70,3 +70,10 @@ async function getAllPosts(dir: string) {
 export async function getBlogPosts() {
   return getAllPosts(path.join(process.cwd(), "content"));
 }
+
+export async function getSortedBlogPosts() {
+  const posts = await getBlogPosts();
+  return posts.sort((a, b) =>
+    b.metadata.publishedAt.localeCompare(a.metadata.publishedAt)
+  );
+}

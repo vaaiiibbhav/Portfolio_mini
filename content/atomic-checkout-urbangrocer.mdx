@@ -1,0 +1,81 @@
+---
+title: "Atomic Checkouts and Sub-100ms Lookups: Data Integrity Lessons from UrbanGrocer"
+publishedAt: "2026-05-25"
+summary: "Concurrent carts, live order tracking, and real-time chat taught me more about data consistency than any database course."
+image: "/blog/urbangrocer-cover.png"
+---
+
+I built UrbanGrocer, a grocery delivery platform, expecting the hard part to be the UI — product grids, cart drawers, checkout forms, the usual e-commerce furniture. It wasn't. The hard part showed up the moment I added a second browser tab to test checkout and watched two "successful" orders quietly disagree with each other about how much stock was left. That's when I actually understood what "atomic" means, not as a term from a database course, but as a bug I had to fix.
+
+This post is about what broke, why it broke, and what I changed in a solo, production-deployed Next.js/React/Node/MongoDB app to make it trustworthy.
+
+## Where Checkout Actually Breaks
+
+The naive checkout flow looks like this: read the product, check stock, create an order, decrement stock. Four separate steps, four separate round trips to the database. That works perfectly in a demo where you're the only user clicking buttons in order. It falls apart the instant two requests interleave.
+
+Say a product has 3 units left and two customers hit "place order" within the same second:
+
+```
+Request A: read stock -> 3
+Request B: read stock -> 3
+Request A: stock is >= 1, create order, write stock -> 2
+Request B: stock is >= 1, create order, write stock -> 2
+```
+
+Both orders get confirmed. Both charge the customer (in a real payment flow). But the stock ends at 2 instead of 1, and if the actual quantity ordered exceeds what's on the shelf, you've oversold. Nobody's request technically failed — that's what makes this class of bug so nasty. There's no stack trace, no 500 error, just a ledger that quietly stopped being true. I only caught it because I was deliberately hammering the checkout endpoint with concurrent requests, not because anything crashed.
+
+## What "Atomic" Means in Practice
+
+The fix isn't "add more validation." It's collapsing read-check-write into a single operation the database guarantees can't be interleaved. MongoDB gives you this with `findOneAndUpdate` using a query filter that encodes the precondition directly, instead of checking the precondition in application code first.
+
+The pattern I moved to looks roughly like this:
+
+```js
+const order = await Product.findOneAndUpdate(
+  { _id: productId, stock: { $gte: quantity } },
+  { $inc: { stock: -quantity } },
+  { new: true }
+);
+
+if (!order) {
+  // either the product doesn't exist, or stock was insufficient
+  // at the exact instant the update ran — no race window
+  throw new Error("Insufficient stock");
+}
+```
+
+The key idea: the "is there enough stock" check and the "decrement stock" write happen as one atomic document operation on MongoDB's side. There's no gap between checking and acting where another request can sneak in, because there's no separate check — the query filter *is* the check. Either the update matches and applies, or it matches nothing and you know immediately why.
+
+I applied the same pattern to order-state transitions — placed to confirmed to shipped to delivered — so that two near-simultaneous status updates (say, a webhook retry and a manual admin action) can't leave an order in a nonsensical state. The filter always includes the expected current state, so a stale write just fails to match instead of silently overwriting a newer one.
+
+### Idempotency Was the Other Half
+
+Atomic writes solve concurrent races, but they don't solve retries. Payment webhooks and flaky network requests get retried by design, and if "create order" isn't idempotent, a retried request creates a duplicate order and double-charges inventory for the same purchase. I handled this by keying order creation off a client-generated idempotency token stored on the order document with a unique index, so a retry either matches an existing order or creates exactly one new one — never two. It's a small addition, but it's the difference between a system that's atomic in theory and one that's actually safe to call twice.
+
+## Why Real-Time Features Multiply the Problem
+
+UrbanGrocer has live order tracking and real-time chat between customer and delivery updates. Once those exist, "consistency" stops being just about the database — it's about the database and every connected client agreeing on the same state at roughly the same time.
+
+A status update that isn't atomic doesn't just corrupt a record anymore; it gets broadcast. If an order's status write races and lands in the wrong order, the live tracker on the customer's screen can flicker backward — "out for delivery" briefly showing "confirmed" again — because two updates arrived and applied out of sequence. The fix was the same atomic, state-guarded write pattern from checkout, plus making sure state broadcasts only fire after the write is confirmed, not optimistically before it. Real-time UI is unforgiving about consistency bugs in a way a static page isn't: users don't read logs, but they do notice a delivery status jumping around.
+
+## Indexing: Fast Lookups Are a Design Decision, Not a Setting
+
+The other side of this project was making product lookups fast enough that the UI never stutters — category browsing, search, cart updates all hit the database repeatedly. Without indexes, MongoDB does a collection scan on every query, and that gets noticeably slow as the product catalog grows past a trivial size.
+
+I indexed on the fields queries actually filter and sort by — category, name (for search), and price (for sort) — as compound indexes matching real query shapes rather than one index per field. That got product lookups consistently under 100ms. The lesson wasn't "add an index," it was "look at your actual query patterns first," because an index that doesn't match how you query does nothing for you and still costs write overhead on every insert.
+
+On the frontend, I paired that with async state management for cart and payment flows — optimistic UI updates that reconcile with the server response rather than blocking on every keystroke — so the fast backend actually translates into a UI that feels fast too.
+
+## What I'd Design Differently Now
+
+If I started over, I'd build the atomic-write pattern and idempotency keys in from day one instead of retrofitting them after finding the race condition manually. I'd also add proper integration tests that fire concurrent requests at checkout automatically, rather than relying on me remembering to open two tabs. Consistency bugs like this don't show up in single-user manual testing — you have to go looking for them, or ship them.
+
+## The Code
+
+UrbanGrocer is live and open source. If you want to see the atomic order handling, the indexing, or the chat implementation in full, it's all here:
+
+**Repo:** [github.com/vaaiiibbhav/UrbanGrocer-Grocery-Delivery-Platform](https://github.com/vaaiiibbhav/UrbanGrocer-Grocery-Delivery-Platform)
+
+**Live:** [urban-grocer-grocery-delivery-platf.vercel.app](https://urban-grocer-grocery-delivery-platf.vercel.app/)
+
+Issues and PRs are welcome, and if you spot a consistency bug I missed, I genuinely want to know.

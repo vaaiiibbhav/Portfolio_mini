@@ -5,13 +5,17 @@ import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { getSortedBlogPosts } from "@/data/blog";
 import { DATA } from "@/data/resume";
+import { formatMonthYear } from "@/lib/utils";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
 
-export default function Page() {
+export default async function Page() {
+  const posts = (await getSortedBlogPosts()).slice(0, 3);
+
   return (
     <main className="flex flex-col min-h-[100dvh] space-y-10">
       {/* Hero */}
@@ -228,10 +232,50 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Writing */}
+      <section id="writing">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 19}>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-bold">Writing</h2>
+              <Link
+                href="/blog"
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                All posts
+              </Link>
+            </div>
+          </BlurFade>
+          {posts.map((post, id) => (
+            <BlurFade
+              key={post.slug}
+              delay={BLUR_FADE_DELAY * 20 + id * 0.05}
+            >
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted/50"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-sm font-medium leading-snug group-hover:underline">
+                    {post.metadata.title}
+                  </p>
+                  <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                    {formatMonthYear(post.metadata.publishedAt)}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {post.metadata.summary}
+                </p>
+              </Link>
+            </BlurFade>
+          ))}
+        </div>
+      </section>
+
       {/* Contact / Collaboration */}
       <section id="contact">
         <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 19}>
+          <BlurFade delay={BLUR_FADE_DELAY * 21}>
             <div className="space-y-4">
               <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
                 Let&apos;s Connect
@@ -240,20 +284,34 @@ export default function Page() {
                 Open to Opportunities
               </h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                I&apos;m actively looking for internships and collaborative
-                projects. Whether it&apos;s a full-stack application, a machine
-                learning system, or anything in between — let&apos;s build
-                something great together.
+                I&apos;m looking for AI/ML and software engineering roles and
+                internships. Whether it&apos;s an LLM agent, a computer vision
+                system or a full-stack product, I&apos;d like to hear what
+                you&apos;re building.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center items-center pt-4">
                 <Button asChild size="lg" className="w-full sm:w-auto">
                   <Link
-                    href={`mailto:${DATA.contact.email}?subject=Internship Inquiry`}
+                    href={`mailto:${DATA.contact.email}?subject=Opportunity for Vaibhav`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     Get in Touch
                   </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
+                  <a
+                    href={DATA.resume.aiml}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download Résumé
+                  </a>
                 </Button>
                 <Button
                   asChild
@@ -270,6 +328,18 @@ export default function Page() {
                   </Link>
                 </Button>
               </div>
+              <p className="text-sm text-muted-foreground">
+                Applying for a full-stack role?{" "}
+                <a
+                  href={DATA.resume.fullstack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  Get the full-stack résumé
+                </a>
+                .
+              </p>
             </div>
           </BlurFade>
         </div>
