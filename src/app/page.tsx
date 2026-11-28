@@ -70,6 +70,31 @@ export default function Page() {
         </BlurFade>
       </section>
 
+      {/* Work Experience */}
+      <section id="work">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 6}>
+            <h2 className="text-xl font-bold">Work Experience</h2>
+          </BlurFade>
+          {DATA.work.map((work, id) => (
+            <BlurFade
+              key={work.company}
+              delay={BLUR_FADE_DELAY * 7 + id * 0.05}
+            >
+              <ResumeCard
+                logoUrl={work.logoUrl}
+                altText={work.company}
+                title={work.company}
+                subtitle={work.title}
+                badges={[work.location]}
+                period={work.start === work.end ? work.start : `${work.start} - ${work.end}`}
+                description={work.description}
+              />
+            </BlurFade>
+          ))}
+        </div>
+      </section>
+
       {/* Education */}
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-3">
@@ -162,10 +187,51 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Achievements */}
+      <section id="achievements">
+        <div className="flex min-h-0 flex-col gap-y-3">
+          <BlurFade delay={BLUR_FADE_DELAY * 16}>
+            <h2 className="text-xl font-bold">Achievements</h2>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 17}>
+            <ul className="flex flex-col gap-3">
+              {DATA.achievements.map((item) => (
+                <li
+                  key={item.title}
+                  className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                >
+                  <span className="text-xs font-semibold sm:text-sm">
+                    {item.title}
+                  </span>
+                  <span className="text-xs text-muted-foreground sm:text-right sm:text-sm">
+                    {item.event}
+                    {item.project ? ` · ${item.project}` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 18}>
+            <div className="flex flex-col gap-1.5 pt-2">
+              <h3 className="text-xs font-medium text-muted-foreground">
+                Certifications
+              </h3>
+              <div className="flex flex-wrap gap-1">
+                {DATA.certifications.map((cert) => (
+                  <Badge key={cert} variant="secondary" className="font-normal">
+                    {cert}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          </BlurFade>
+        </div>
+      </section>
+
       {/* Contact / Collaboration */}
       <section id="contact">
         <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
-          <BlurFade delay={BLUR_FADE_DELAY * 16}>
+          <BlurFade delay={BLUR_FADE_DELAY * 19}>
             <div className="space-y-4">
               <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
                 Let&apos;s Connect
