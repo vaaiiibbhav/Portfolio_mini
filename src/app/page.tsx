@@ -90,7 +90,6 @@ export default async function Page() {
                 altText={work.company}
                 title={work.company}
                 subtitle={work.title}
-                badges={[work.location]}
                 period={work.start === work.end ? work.start : `${work.start} - ${work.end}`}
                 description={work.description}
               />

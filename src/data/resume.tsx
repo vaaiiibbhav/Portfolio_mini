@@ -106,8 +106,8 @@ export const DATA = {
         "Built REST APIs, authentication, authorization and middleware for a live food-ordering product (web and app). Led a cross-functional team, optimized the transactional ordering logic and enforced peer-reviewed delivery standards.",
     },
     {
-      company: "MPOnline Limited (Government of Madhya Pradesh)",
-      title: "AI/ML & Software Engineering Intern",
+      company: "MPOnline Limited",
+      title: "AI/ML & Software Engineering Intern · Government of Madhya Pradesh",
       location: "Remote",
       logoUrl: "",
       start: "May 2026",
@@ -116,8 +116,8 @@ export const DATA = {
         "Trained multi-class classifiers (Scikit-learn, PyTorch) for citizen-request triage, reaching 87%+ validation accuracy. Built Pandas and NumPy pipelines that cut preprocessing latency by about 35%, and MVC/REST backend components for citizen-facing portals.",
     },
     {
-      company: "ServiceNow Virtual Internship (AICTE & SmartBridge)",
-      title: "Platform Engineering Intern",
+      company: "ServiceNow",
+      title: "Platform Engineering Intern · Virtual Internship (AICTE & SmartBridge)",
       location: "Virtual",
       logoUrl: "",
       start: "May 2026",
