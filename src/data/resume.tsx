@@ -85,7 +85,74 @@ export const DATA = {
   },
 
   work: [
-    // Work experience entries will be added once real internship/role details are available.
+    {
+      company: "CodeAlpha",
+      title: "Full-Stack Web Development Intern",
+      location: "Remote",
+      logoUrl: "",
+      start: "Aug 2026",
+      end: "Sep 2026",
+      description:
+        "Built two real-time apps in one month: a collaborative Kanban board (Next.js, Node.js, Socket.io, MongoDB) that syncs card updates live across users, and a WebRTC video-calling app with peer-to-peer file sharing and a live whiteboard. Received a Letter of Recommendation.",
+    },
+    {
+      company: "Campus Bites",
+      title: "Full-Stack Development Intern / Tech Lead",
+      location: "Remote",
+      logoUrl: "",
+      start: "Jul 2026",
+      end: "Sep 2026",
+      description:
+        "Built REST APIs, authentication, authorization and middleware for a live food-ordering product (web and app). Led a cross-functional team, optimized the transactional ordering logic and enforced peer-reviewed delivery standards.",
+    },
+    {
+      company: "MPOnline Limited (Government of Madhya Pradesh)",
+      title: "AI/ML & Software Engineering Intern",
+      location: "Remote",
+      logoUrl: "",
+      start: "May 2026",
+      end: "Jul 2026",
+      description:
+        "Trained multi-class classifiers (Scikit-learn, PyTorch) for citizen-request triage, reaching 87%+ validation accuracy. Built Pandas and NumPy pipelines that cut preprocessing latency by about 35%, and MVC/REST backend components for citizen-facing portals.",
+    },
+    {
+      company: "ServiceNow Virtual Internship (AICTE & SmartBridge)",
+      title: "Platform Engineering Intern",
+      location: "Virtual",
+      logoUrl: "",
+      start: "May 2026",
+      end: "May 2026",
+      description:
+        "Automated incident routing in Flow Designer, built Platform Analytics dashboards and ATF regression tests, completed the Agentic AI module and earned the ServiceNow Micro Certification.",
+    },
+  ],
+
+  achievements: [
+    {
+      title: "Winner, AI Agent Track",
+      event: "GSoC 2.0 Hackathon, VIT Bhopal",
+      project: "CampusFlow AI",
+    },
+    {
+      title: "1st Place, Cybersecurity Track",
+      event: "DropHack (Paytm)",
+      project: "AEGIS",
+    },
+    {
+      title: "1st Place, DSA Tussle",
+      event: "College data structures and algorithms contest",
+      project: "",
+    },
+  ],
+
+  certifications: [
+    "AWS Solutions Architect & Cloud Practitioner Essentials (NASSCOM FutureSkills Prime)",
+    "NPTEL Introduction to Machine Learning (IIT Madras)",
+    "IBM Machine Learning with Python",
+    "IBM Deep Learning & Neural Networks with Keras",
+    "ServiceNow Micro Certification",
+    "Meta Front-End Development",
+    "Google Computer Networking",
   ],
 
   education: [
