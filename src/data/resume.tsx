@@ -177,19 +177,99 @@ export const DATA = {
 
   pprojects: [
     {
-      title: "Urban Grocer",
-      href: "https://urban-grocer-grocery-delivery-platf.vercel.app/",
-      dates: "2025",
+      title: "AEGIS: Ransomware Defence",
+      href: "https://github.com/Ankit-singh-dot/Ransomware",
+      dates: "Aug 2026",
       active: true,
       description:
-        "A full-featured grocery delivery platform with real-time inventory, cart management, and seamless checkout experience. Built with a modern tech stack and deployed on Vercel.",
-      technologies: [
-        "React",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Tailwind CSS",
+        "**1st place, DropHack cybersecurity track.** Detects ransomware by the Shannon entropy of file writes instead of signatures, cuts the infected container off the network, kills the hostile processes and restores files from a clean snapshot. Live threat scores and containment logs stream to a Next.js console over SSE.",
+      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Docker API", "SSE"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/Ankit-singh-dot/Ransomware",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Demo",
+          href: "https://youtu.be/KQ5bLMOQMSo",
+          icon: <Icons.youtube className="size-3" />,
+        },
       ],
+      image: "/aegis.jpg",
+      video: "",
+    },
+
+    {
+      title: "Secure-OSINT-FaceID",
+      href: "https://github.com/vaaiiibbhav/Secure-OSINT-FaceID",
+      dates: "Jan 2026",
+      active: true,
+      description:
+        "Privacy-first smart doorbell. A FastAPI service streams 5 FPS camera frames through MediaPipe and DeepFace, matches faces by ArcFace embeddings and runs 3D liveness checks to block photo spoofing. Public-web lookups on unknown visitors run only after an operator approves them.",
+      technologies: ["Python", "FastAPI", "MediaPipe", "DeepFace", "React", "Selenium"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/vaaiiibbhav/Secure-OSINT-FaceID",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/osint.jpg",
+      video: "",
+    },
+
+    {
+      title: "CampusFlow AI",
+      href: "https://github.com/vaaiiibbhav/TeamVoices38-Vaibhav",
+      dates: "Aug 2026",
+      active: true,
+      description:
+        "**Winner, AI Agent Track, GSoC 2.0 Hackathon.** A LangGraph helpdesk agent that answers campus policy questions only from official PDFs, citing the document, page and section for every sentence. A computed confidence score decides whether to answer, clarify or escalate to staff, and actions such as emails run only after hash-verified staff approval.",
+      technologies: ["LangGraph", "FastAPI", "Qdrant", "PostgreSQL", "Next.js", "Groq"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/vaaiiibbhav/TeamVoices38-Vaibhav",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Demo",
+          href: "https://drive.google.com/file/d/15LtQr2D734r5H_5LYQpEc85Qbnd-awy2/view?usp=drive_link",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+
+    {
+      title: "SentriX",
+      href: "https://github.com/vaaiiibbhav/SentriX",
+      dates: "Jun 2026",
+      active: true,
+      description:
+        "Multi-agent compliance assessment. A 7-agent LLM pipeline scores policy documents against 6 ISO standards in parallel and streams live progress over SSE. A 3-tier hybrid scoring engine (ML, then Groq LLM, then NLP fallback) lets an assessment finish even when a model fails.",
+      technologies: ["TypeScript", "React", "Express", "Claude API", "Groq", "SSE"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/vaaiiibbhav/SentriX",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "",
+      video: "",
+    },
+
+    {
+      title: "UrbanGrocer",
+      href: "https://urban-grocer-grocery-delivery-platf.vercel.app/",
+      dates: "Mar 2025",
+      active: true,
+      description:
+        "Full-stack grocery store with a product catalogue, cart, checkout, live order tracking and real-time chat. Atomic checkout-state handling keeps orders consistent, and MongoDB indexing keeps product lookups under 100 ms.",
+      technologies: ["Next.js", "Node.js", "Express", "MongoDB"],
       links: [
         {
           type: "Source",
@@ -207,20 +287,13 @@ export const DATA = {
     },
 
     {
-      title: "FitPal — Fitness Tracker",
+      title: "FitPal",
       href: "https://fitpal2026-frontend-59gy.vercel.app/",
-      dates: "11 2024",
+      dates: "Nov 2024",
       active: true,
       description:
-        "Developed FitPal — track nutrition, calculate BMI, suggest exercises based on goals, and visualize progress via graphs. Features a responsive UI and integrated backend services.",
-      technologies: [
-        "MongoDB",
-        "Express",
-        "React",
-        "Node.js",
-        "Tailwind CSS",
-        "GSAP",
-      ],
+        "MERN fitness tracker with JWT authentication. Logs nutrition, calculates BMI, suggests exercises for a goal and charts progress over time.",
+      technologies: ["React", "Node.js", "Express", "MongoDB", "JWT", "GSAP"],
       links: [
         {
           type: "Source",
@@ -238,73 +311,15 @@ export const DATA = {
     },
 
     {
-      title: "Secure-OSINT-FaceID",
-      href: "https://github.com/vaaiiibbhav/Secure-OSINT-FaceID",
-      dates: "2026",
+      title: "NeuroVision",
+      href: "",
+      dates: "Apr 2025",
       active: true,
       description:
-        "OSINT-driven facial identification system developed under the EPICS framework. Integrates Computer Vision with Open-Source Intelligence to identify individuals and automatically trigger web-scraping for unrecognized faces, with dedicated modules for consent management and audit logging.",
-      technologies: [
-        "Python",
-        "MediaPipe",
-        "OpenCV",
-        "PyTorch",
-        "TensorFlow",
-        "Keras",
-        "scikit-learn",
-        "Selenium",
-        "BeautifulSoup",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/vaaiiibbhav/Secure-OSINT-FaceID",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/osint.jpg",
-      video: "",
-    },
-
-    {
-      title: "NeuroVision — Brain Tumor Detection",
-      href: "#",
-      dates: "04 2025",
-      active: true,
-      description:
-        "Developed a machine learning model to process .nifty MRI scans and detect brain tumors using the official BRATS dataset. Implemented preprocessing pipeline with NiBabel, NumPy, and OpenCV.",
+        "Deep-learning model that detects brain tumours in NIfTI MRI scans from the official BraTS dataset, with a preprocessing pipeline built on NiBabel, NumPy and OpenCV.",
       technologies: ["Python", "PyTorch", "TensorFlow", "NiBabel", "NumPy", "OpenCV"],
       links: [
-        {
-          type: "Source",
-          href: "https://github.com/vaaiiibbhav/NeuroVision",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
-    },
 
-    {
-      title: "Equipment Parameter Insights",
-      href: "https://github.com/vaaiiibbhav/FOSSEE-Equipment-Parameter-Insights",
-      dates: "11 2025",
-      active: true,
-      description:
-        "A powerful hybrid application (Web + Desktop) for analyzing, visualizing, and reporting chemical equipment data. Features automated reporting and interactive data charts.",
-      technologies: [
-        "Django + DRF",
-        "React + Chart.js",
-        "Pandas",
-        "PyQt5",
-        "ReportLab",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/vaaiiibbhav/FOSSEE-Equipment-Parameter-Insights",
-          icon: <Icons.github className="size-3" />,
-        },
       ],
       image: "",
       video: "",
