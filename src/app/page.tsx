@@ -100,13 +100,23 @@ export default function Page() {
           <BlurFade delay={BLUR_FADE_DELAY * 12}>
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
-          <div className="flex flex-wrap gap-1">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill} delay={BLUR_FADE_DELAY * 13 + id * 0.05}>
-                <Badge>{skill}</Badge>
-              </BlurFade>
-            ))}
-          </div>
+          {DATA.skills.map((group, groupId) => (
+            <BlurFade
+              key={group.category}
+              delay={BLUR_FADE_DELAY * 13 + groupId * 0.05}
+            >
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-xs font-medium text-muted-foreground">
+                  {group.category}
+                </h3>
+                <div className="flex flex-wrap gap-1">
+                  {group.items.map((skill) => (
+                    <Badge key={skill}>{skill}</Badge>
+                  ))}
+                </div>
+              </div>
+            </BlurFade>
+          ))}
         </div>
       </section>
 
