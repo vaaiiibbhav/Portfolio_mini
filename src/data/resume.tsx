@@ -309,20 +309,5 @@ export const DATA = {
       image: "/fitpal.png",
       video: "",
     },
-
-    {
-      title: "NeuroVision",
-      href: "",
-      dates: "Apr 2025",
-      active: true,
-      description:
-        "Deep-learning model that detects brain tumours in NIfTI MRI scans from the official BraTS dataset, with a preprocessing pipeline built on NiBabel, NumPy and OpenCV.",
-      technologies: ["Python", "PyTorch", "TensorFlow", "NiBabel", "NumPy", "OpenCV"],
-      links: [
-
-      ],
-      image: "",
-      video: "",
-    },
   ],
 } as const;
